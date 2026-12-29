@@ -1,0 +1,68 @@
+============
+INSTALLATION
+============
+
+1. This resource pack requires a mod loader (Forge, Fabric, NeoForge or Quilt).
+
+2. This resource pack requires the two mods below to work:
+
+- Entity Texture Features (ETF):
+https://modrinth.com/mod/entitytexturefeatures
+
+- Entity Model Features (EMF):
+https://modrinth.com/mod/entity-model-features
+
+3. Below are recommended game and mod versions for the current resource pack:
+
+- Minecraft Java Edition: v26.4.1 or v26.4
+
+- ETF: v7.2.11 or v7.2.10
+
+- EMF: v3.3.17
+
+* After installing the two mods above, you can load this resource pack for your world in Minecraft Java Edition.
+* Make sure the mod versions match your Minecraft version.
+* Optifine is NOT fully compatible with this resource pack!
+
+=====
+ABOUT
+=====
+
+* Smuttie's Mob Girls Resource Pack was made by punctdan.
+
+- Smuttie's Mob Girls Java Resource Pack:
+https://modrinth.com/resourcepack/mob-girls-pack
+
+* You may also like my other packs below:
+
+- Smuttie's Mob Girls Bedrock Add-On:
+https://www.curseforge.com/minecraft-bedrock/addons/mob-girls-add-on
+
+- Smuttie's Plushies Bedrock Add-On:
+https://www.curseforge.com/minecraft-bedrock/addons/plushies-add-on
+
+=======
+CREDITS
+=======
+
+* Huge thanks to Cute Mob Models team for inspiring me to make my first resource pack for Java!
+
+- Cute Mob Models Java Resource Pack:
+https://modrinth.com/resourcepack/cute-mob-models-resource-pack
+
+- Cute Mob Models Bedrock Add-On:
+https://mcpedl.com/cute-mob-model-addon-2/
+
+* Many of the mob textures are based on the designs from AT2.
+
+- AT2 on Twitter:
+https://x.com/aptx9522
+
+=======
+LICENSE
+=======
+
+Creative Commons Attribution 4.0 International (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+You may copy, redistribute and adapt this pack, provided you credit the owner.
