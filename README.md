@@ -1,4 +1,4 @@
-Smuttie's Mob Girls is a resource pack that currently transforms a few hostile mobs into monster girls. Female models were designed to offer a less intimidating and more delightful gameplay experience. These models were also reanimated to reflect the character of each mob.
+Smuttie's Mob Girls is a Minecraft Java Edition resource pack that currently transforms a few hostile mobs into monster girls. Female models were designed to offer a less intimidating and more delightful gameplay experience. These models were also reanimated to reflect the character of each mob.
 
 ![Resource Pack Banner](https://cdn.modrinth.com/data/ruXmQqaq/images/db675c9d7f2627b2fcf055a988e20402d59b4b55.png)
 
