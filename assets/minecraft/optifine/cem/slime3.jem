@@ -1,0 +1,105 @@
+{
+	"credit": "Made with love by punctdan",
+	"textureSize": [64, 128],
+	"texture": "optifine/random/entity/slime/slime3.png",
+	"models": [
+		{
+			"part": "body",
+			"id": "body",
+			"invertAxis": "xy",
+			"translate": [0, -24, 0],
+			"textureSize": [64, 128],
+			"submodels": [
+				{
+					"id": "s_size",
+					"invertAxis": "xy",
+					"translate": [0, 0, 0],
+					"submodels": [
+						{
+							"id": "l_body",
+							"invertAxis": "xy",
+							"translate": [0, 1, 0],
+							"boxes": [
+								{"coordinates": [-4, -1, -4, 8, 1, 8], "textureOffset": [0, 94], "sizeAdd": 0.05}
+							],
+							"submodels": [
+								{
+									"id": "a_head",
+									"invertAxis": "xy",
+									"translate": [0, 0, 0],
+									"boxes": [
+										{"coordinates": [-2, 1, -2, 4, 4, 4], "textureOffset": [3, 118]}
+									],
+									"submodels": [
+										{
+											"id": "eye_o",
+											"invertAxis": "xy",
+											"translate": [0, 0, 0],
+											"boxes": [
+												{"coordinates": [-3, 0, -3, 6, 6, 6], "textureOffset": [0, 104], "sizeAdd": 0.02}
+											]
+										},
+										{
+											"id": "eye_h",
+											"invertAxis": "xy",
+											"translate": [0, 0, 0],
+											"boxes": [
+												{"coordinates": [-3, 0, -3, 6, 6, 6], "textureOffset": [24, 104]}
+											]
+										},
+										{
+											"id": "eye_c",
+											"invertAxis": "xy",
+											"translate": [0, 0, 0],
+											"boxes": [
+												{"coordinates": [-3, 0, -3, 6, 6, 6], "textureOffset": [24, 116]}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			],
+			"animations": [
+				{
+					"var.hurt_phase": "if(is_paused, var.hurt_phase, hurt_time > 0, min(0.3, var.hurt_phase + frame_time), 0)",
+					"var.air_phase": "if(is_riding, 0, is_paused, var.air_phase, !is_on_ground, min(0.2, var.air_phase + frame_time), max(0, var.air_phase - frame_time))",
+					"var.land": "if(is_riding, 0, is_paused, var.land, is_on_ground && var.air_phase > 0, min(0.18, var.land + frame_time), max(0, var.land - frame_time))",
+					"var.blink_wait": "if(is_paused, var.blink_wait, var.blink_wait <= 0, 3 + random() * 4, max(0, var.blink_wait - frame_time))",
+					"var.blink_phase": "if(is_paused, var.blink_phase, var.blink_wait <= frame_time, 0.0001, var.blink_phase > 0 && var.blink_phase < 0.3, min(0.3, var.blink_phase + frame_time), 0)",
+					"eye_o.visible": "death_time < 0.0001 && ((hurt_time > 0 && var.hurt_phase >= 0.3) || (hurt_time <= 0 && (var.blink_phase == 0 || var.blink_phase >= 0.2)))",
+					"eye_h.visible": "(death_time >= 0.0001 && death_time < 1) || (death_time <= 0 && hurt_time > 0 && (var.hurt_phase < 0.075 || (var.hurt_phase >= 0.225 && var.hurt_phase < 0.3))) || (death_time <= 0 && hurt_time <= 0 && ((var.blink_phase > 0 && var.blink_phase < 0.05) || (var.blink_phase >= 0.15 && var.blink_phase < 0.2)))",
+					"eye_c.visible": "death_time >= 1 || (death_time <= 0 && ((hurt_time > 0 && var.hurt_phase >= 0.075 && var.hurt_phase < 0.225) || (hurt_time <= 0 && var.blink_phase >= 0.05 && var.blink_phase < 0.15)))",
+					"s_size.sx": "1.0",
+					"s_size.sy": "1.0",
+					"s_size.sz": "1.0",
+					"a_head.rx": "sin(age * 0.04) * 0.025 - sin(age * 0.025) * 0.008 - (var.land / 0.18) * 0.045 - sin(hurt_time / pi) * 0.10 + sin(age * 0.8) * 0.04 * if(is_burning, 1, 0) * max(0, 1 - easeoutsine(death_time / 20, 0, 1))",
+					"a_head.ry": "sin(age * 0.018) * 0.025 + sin(age * 0.85) * 0.035 * if(is_burning, 1, 0) * max(0, 1 - easeoutsine(death_time / 20, 0, 1))",
+					"l_body.sx": "1 + sin(age * 0.035) * 0.006 - (var.air_phase / 0.2) * 0.035 + (var.land / 0.18) * 0.09 - easeoutsine(death_time / 20, 0, 0.25)",
+					"l_body.sy": "1 - sin(age * 0.035) * 0.010 + (var.air_phase / 0.2) * 0.07 - (var.land / 0.18) * 0.16 + easeoutsine(death_time / 20, 0, 0.12)",
+					"l_body.sz": "1 + sin(age * 0.035) * 0.006 - (var.air_phase / 0.2) * 0.035 + (var.land / 0.18) * 0.09 + easeoutsine(death_time / 20, 0, 0.12)"
+				}
+			]
+		},
+		{
+			"part": "right_eye",
+			"id": "right_eye",
+			"invertAxis": "xy",
+			"translate": [0, -24, 0]
+		},
+		{
+			"part": "left_eye",
+			"id": "left_eye",
+			"invertAxis": "xy",
+			"translate": [0, -24, 0]
+		},
+		{
+			"part": "mouth",
+			"id": "mouth",
+			"invertAxis": "xy",
+			"translate": [0, -24, 0]
+		}
+	]
+}

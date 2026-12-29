@@ -1,0 +1,12 @@
+{
+	"credit": "Made with love by punctdan",
+	"textureSize": [128, 128],
+	"models": [
+		{
+			"part": "body",
+			"id": "body",
+			"invertAxis": "xy",
+			"translate": [0, -24, 0]
+		}
+	]
+}

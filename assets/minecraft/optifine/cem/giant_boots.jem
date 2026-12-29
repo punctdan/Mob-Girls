@@ -1,0 +1,78 @@
+{
+	"credit": "Made with love by punctdan",
+	"textureSize": [256, 256],
+	"texture": "",
+	"models": [
+		{
+			"part": "body",
+			"id": "body",
+			"invertAxis": "xy",
+			"translate": [0, -24, 0],
+			"submodels": [
+				{
+					"id": "r_leg",
+					"invertAxis": "xy",
+					"translate": [2, 12, 0],
+					"boxes": [
+						{"coordinates": [-1.5, -12, -1.5, 3, 12, 3], "textureOffset": [96, 40], "sizeAdd": 0.3}
+					]
+				},
+				{
+					"id": "l_leg",
+					"invertAxis": "xy",
+					"translate": [-2, 12, 0],
+					"boxes": [
+						{"coordinates": [-1.5, -12, -1.5, 3, 12, 3], "textureOffset": [108, 40], "sizeAdd": 0.3}
+					]
+				}
+			],
+			"animations": [
+				{
+					"var.riding_phase": "if(is_paused, var.riding_phase, is_riding, min(0.3, var.riding_phase + frame_time), max(0, var.riding_phase - frame_time))",
+					"r_leg.rx": "(1 - (var.riding_phase / 0.3)) * (-cos(limb_swing * 0.6662) * 1.0 * limb_speed + if(death_time > 0, 0, is_in_lava, sin(age * 0.9) * 0.20, is_in_water && !is_on_ground && !is_riding, sin(age * 0.35) * 0.25, 0)) + (var.riding_phase / 0.3) * torad(-90)",
+					"l_leg.rx": "(1 - (var.riding_phase / 0.3)) * (cos(limb_swing * 0.6662) * 1.0 * limb_speed - if(death_time > 0, 0, is_in_lava, sin(age * 0.9) * 0.20, is_in_water && !is_on_ground && !is_riding, sin(age * 0.35) * 0.25, 0)) + (var.riding_phase / 0.3) * torad(-90)",
+					"r_leg.ry": "(var.riding_phase / 0.3) * torad(10)",
+					"l_leg.ry": "(var.riding_phase / 0.3) * torad(-10)"
+				}
+			]
+		},
+		{
+			"part": "head",
+			"id": "head",
+			"invertAxis": "xy",
+			"translate": [0, -24, 0]
+		},
+		{
+			"part": "headwear",
+			"id": "headwear",
+			"invertAxis": "xy",
+			"translate": [0, -24, 0]
+		},
+		{
+			"part": "left_arm",
+			"id": "left_arm",
+			"invertAxis": "xy",
+			"mirrorTexture": "u",
+			"translate": [5, -22, 0]
+		},
+		{
+			"part": "right_arm",
+			"id": "right_arm",
+			"invertAxis": "xy",
+			"translate": [-5, -22, 0]
+		},
+		{
+			"part": "left_leg",
+			"id": "left_leg",
+			"invertAxis": "xy",
+			"mirrorTexture": "u",
+			"translate": [1.9, -12, 0]
+		},
+		{
+			"part": "right_leg",
+			"id": "right_leg",
+			"invertAxis": "xy",
+			"translate": [-1.9, -12, 0]
+		}
+	]
+}

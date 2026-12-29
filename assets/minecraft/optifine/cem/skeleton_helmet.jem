@@ -1,0 +1,94 @@
+{
+	"credit": "Made with love by punctdan",
+	"textureSize": [256, 256],
+	"texture": "",
+	"models": [
+		{
+			"part": "body",
+			"id": "body",
+			"invertAxis": "xy",
+			"translate": [0, -24, 0],
+			"submodels": [
+				{
+					"id": "l_body",
+					"invertAxis": "xy",
+					"translate": [0, 12, 0],
+					"submodels": [
+						{
+							"id": "m_body",
+							"invertAxis": "xy",
+							"translate": [0, 3, 0],
+							"submodels": [
+								{
+									"id": "u_body",
+									"invertAxis": "xy",
+									"translate": [0, 4, 0],
+									"submodels": [
+										{
+											"id": "a_head",
+											"invertAxis": "xy",
+											"translate": [0, 5, 0],
+											"boxes": [
+												{"coordinates": [-4, 1, -4, 8, 8, 8], "textureOffset": [96, 0], "sizeAdd": 0.5}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			],
+			"animations": [
+				{
+					"var.panic_phase": "if(is_paused, var.panic_phase, limb_speed > 0.7 && !is_aggressive && !is_riding, min(0.3, var.panic_phase + frame_time), max(0, var.panic_phase - frame_time * 0.5))",
+					"a_head.rx": "torad(head_pitch) * 0.65 + sin(age * 0.04) * 0.025 - sin(age * 0.025) * 0.008 + if(is_in_water && !is_on_ground && !is_riding && death_time <= 0, -0.10 + sin(age * 0.35) * 0.03, 0) - sin(hurt_time / pi) * 0.10 + easeoutsine(death_time / 20, 0, 0.30) + if(is_in_lava, 0.12, is_burning, 0.04, 0) - (var.panic_phase / 0.3) * 0.10 + if(swing_progress < 0.25, easeoutsine(swing_progress / 0.25, 0, -0.02), swing_progress < 0.62, easeoutsine((swing_progress - 0.25) / 0.37, -0.02, 0.055), easeoutsine((swing_progress - 0.62) / 0.38, 0.055, 0))",
+					"a_head.ry": "torad(head_yaw) * 0.60 + sin(age * 0.018) * 0.025 + sin(age * 0.85) * if(is_in_lava, 0.07, is_burning, 0.035, 0) * max(0, 1 - easeoutsine(death_time / 20, 0, 1)) + if(is_in_water && !is_on_ground && !is_riding && death_time <= 0, sin(age * 0.35) * 0.03, 0) + sin(age * 1.5) * 0.04 * (var.panic_phase / 0.3)",
+					"m_body.rx": "sin(age * 0.035) * 0.008 - sin(hurt_time / pi) * 0.018 + easeoutsine(death_time / 20, 0, 0.12)",
+					"m_body.ry": "if(death_time > 0, 0, is_in_water && !is_on_ground && !is_riding, sin(age * 0.35) * 0.025, torad(head_yaw) * 0.015 + sin(age * 0.035) * 0.008)",
+					"u_body.rx": "if(death_time > 0, torad(head_pitch) * 0.025 + sin(age * 0.045) * 0.008 + sin(age * 0.025) * 0.018 + easeoutsine(death_time / 20, 0, 0.45), torad(head_pitch) * 0.025 + sin(age * 0.045) * 0.008 + sin(age * 0.025) * 0.018 + if(is_in_water && !is_on_ground && !is_riding && death_time <= 0, -0.10 + sin(age * 0.35) * 0.02, 0)) + if(is_in_lava, sin(age * 0.8) * 0.07, is_burning, sin(age * 0.8) * 0.035, 0) * max(0, 1 - easeoutsine(death_time / 20, 0, 1)) + (var.panic_phase / 0.3) * 0.10 - sin(hurt_time / pi) * 0.06 + if(swing_progress < 0.25, easeoutsine(swing_progress / 0.25, 0, -0.03), swing_progress < 0.62, easeoutsine((swing_progress - 0.25) / 0.37, -0.03, 0.07), easeoutsine((swing_progress - 0.62) / 0.38, 0.07, 0))",
+					"u_body.ry": "torad(head_yaw) * 0.045 + sin(age * 0.035) * 0.015 + if(is_in_water && !is_on_ground && !is_riding && death_time <= 0, sin(age * 0.35) * 0.03, 0)",
+					"u_body.rz": "if(is_in_water && !is_on_ground && !is_riding && death_time <= 0, sin(age * 0.25) * 0.05, 0)"
+				}
+			]
+		},
+		{
+			"part": "head",
+			"id": "head",
+			"invertAxis": "xy",
+			"translate": [0, -24, 0]
+		},
+		{
+			"part": "headwear",
+			"id": "headwear",
+			"invertAxis": "xy",
+			"translate": [0, -24, 0]
+		},
+		{
+			"part": "left_arm",
+			"id": "left_arm",
+			"invertAxis": "xy",
+			"mirrorTexture": "u",
+			"translate": [5, -22, 0]
+		},
+		{
+			"part": "right_arm",
+			"id": "right_arm",
+			"invertAxis": "xy",
+			"translate": [-5, -22, 0]
+		},
+		{
+			"part": "left_leg",
+			"id": "left_leg",
+			"invertAxis": "xy",
+			"mirrorTexture": "u",
+			"translate": [2, -12, 0]
+		},
+		{
+			"part": "right_leg",
+			"id": "right_leg",
+			"invertAxis": "xy",
+			"translate": [-2, -12, 0]
+		}
+	]
+}

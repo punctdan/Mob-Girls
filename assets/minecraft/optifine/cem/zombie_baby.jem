@@ -1,0 +1,171 @@
+{
+	"credit": "Made with love by punctdan",
+	"textureSize": [64, 128],
+	"texture": "textures/entity/zombie/zombie_baby.png",
+	"models": [
+		{
+			"part": "body",
+			"id": "body",
+			"invertAxis": "xy",
+			"translate": [0, -6.5, 0],
+			"submodels": [
+				{
+					"id": "r_leg",
+					"invertAxis": "xy",
+					"translate": [1.5, 5, 0],
+					"boxes": [
+						{"coordinates": [-1.5, -5, -1.5, 3, 5, 3], "textureOffset": [0, 84]}
+					]
+				},
+				{
+					"id": "l_leg",
+					"invertAxis": "xy",
+					"translate": [-1.5, 5, 0],
+					"boxes": [
+						{"coordinates": [-1.5, -5, -1.5, 3, 5, 3], "textureOffset": [12, 84]}
+					]
+				},
+				{
+					"id": "l_body",
+					"invertAxis": "xy",
+					"translate": [0, 5, 0],
+					"boxes": [
+						{"coordinates": [-3, 0, -2, 6, 8, 4], "textureOffset": [0, 63], "sizeAdd": 0.05}
+					],
+					"submodels": [
+						{
+							"id": "r_arm",
+							"invertAxis": "xy",
+							"translate": [3, 7, 0],
+							"attachments": {
+							  "right_handheld_item": [1, -1, -1]
+							},
+							"boxes": [
+								{"coordinates": [0, -6, -1, 2, 7, 2], "textureOffset": [0, 75]}
+							]
+						},
+						{
+							"id": "l_arm",
+							"invertAxis": "xy",
+							"translate": [-3, 7, 0],
+							"attachments": {
+							  "left_handheld_item": [-1, -1, -1]
+							},
+							"boxes": [
+								{"coordinates": [-2, -6, -1, 2, 7, 2], "textureOffset": [8, 75]}
+							]
+						},
+						{
+							"id": "a_head",
+							"invertAxis": "xy",
+							"translate": [0, 8, 0],
+							"boxes": [
+								{"coordinates": [-4, 1, -4, 8, 8, 8], "textureOffset": [32, 0], "sizeAdd": 0.45},
+								{"coordinates": [-1, -1, -1, 2, 2, 2], "textureOffset": [0, 0]}
+							],
+							"submodels": [
+								{
+									"id": "mouth",
+									"invertAxis": "xy",
+									"translate": [0, 0, 0],
+									"boxes": [
+										{"coordinates": [-1, 1, -4, 2, 2, 2], "textureOffset": [0, 4], "sizeAdd": 0.02}
+									]
+								},
+								{
+									"id": "eye_o",
+									"invertAxis": "xy",
+									"translate": [0, 0, 0],
+									"boxes": [
+										{"coordinates": [-4, 1, -4, 8, 8, 8], "textureOffset": [0, 0]}
+									]
+								},
+								{
+									"id": "eye_h",
+									"invertAxis": "xy",
+									"translate": [0, 0, 0],
+									"boxes": [
+										{"coordinates": [-4, 1, -4, 8, 8, 8], "textureOffset": [32, 16]}
+									]
+								},
+								{
+									"id": "eye_c",
+									"invertAxis": "xy",
+									"translate": [0, 0, 0],
+									"boxes": [
+										{"coordinates": [-4, 1, -4, 8, 8, 8], "textureOffset": [32, 32]}
+									]
+								}
+							]
+						}
+					]
+				}
+			],
+			"animations": [
+				{
+					"var.riding_phase": "if(is_paused, var.riding_phase, is_riding, min(0.3, var.riding_phase + frame_time), max(0, var.riding_phase - frame_time))",
+					"var.lift_phase": "if(is_paused, var.lift_phase, death_time > 0, var.lift_phase, limb_speed > 0.02 && (hurt_time <= 0 || var.lift_phase > 0), min(0.3, var.lift_phase + frame_time), max(0, var.lift_phase - frame_time))",
+					"var.aggressive_phase": "if(is_paused, var.aggressive_phase, is_aggressive, min(0.3, var.aggressive_phase + frame_time), max(0, var.aggressive_phase - frame_time))",
+					"var.blink_wait": "if(is_paused, var.blink_wait, var.blink_wait <= 0, 3 + random() * 4, max(0, var.blink_wait - frame_time))",
+					"var.blink_phase": "if(is_paused, var.blink_phase, var.blink_wait <= frame_time, 0.0001, var.blink_phase > 0 && var.blink_phase < 0.3, min(0.3, var.blink_phase + frame_time), 0)",
+					"var.hurt_phase": "if(is_paused, var.hurt_phase, hurt_time > 0, min(0.3, var.hurt_phase + frame_time), 0)",
+					"eye_o.visible": "death_time < 0.0001 && ((hurt_time > 0 && var.hurt_phase >= 0.3) || (hurt_time <= 0 && (var.blink_phase == 0 || var.blink_phase >= 0.2)))",
+					"eye_h.visible": "(death_time >= 0.0001 && death_time < 1) || (death_time <= 0 && hurt_time > 0 && (var.hurt_phase < 0.075 || (var.hurt_phase >= 0.225 && var.hurt_phase < 0.3))) || (death_time <= 0 && hurt_time <= 0 && ((var.blink_phase > 0 && var.blink_phase < 0.05) || (var.blink_phase >= 0.15 && var.blink_phase < 0.2)))",
+					"eye_c.visible": "death_time >= 1 || (death_time <= 0 && ((hurt_time > 0 && var.hurt_phase >= 0.075 && var.hurt_phase < 0.225) || (hurt_time <= 0 && var.blink_phase >= 0.05 && var.blink_phase < 0.15)))",
+					"mouth.visible": "hurt_time > 0 || death_time > 0 || is_burning || is_aggressive || swing_progress > 0.05",
+					"a_head.rx": "torad(head_pitch) * 0.80 + sin(age * 0.04) * 0.03 - sin(age * 0.025) * 0.01 + if(is_in_water && !is_on_ground && !is_riding && death_time <= 0, -0.10 + sin(age * 0.35) * 0.03, 0) - sin(hurt_time / pi) * 0.10 + easeoutsine(death_time / 20, 0, 0.40) + if(is_in_lava, 0.12, is_burning, 0.04, 0) + if(swing_progress < 0.25, easeoutsine(swing_progress / 0.25, 0, -0.02), swing_progress < 0.62, easeoutsine((swing_progress - 0.25) / 0.37, -0.02, 0.055), easeoutsine((swing_progress - 0.62) / 0.38, 0.055, 0))",
+					"a_head.ry": "torad(head_yaw) * 0.75 + sin(age * 0.018) * 0.03 + sin(age * 0.85) * if(is_in_lava, 0.07, is_burning, 0.035, 0) * max(0, 1 - easeoutsine(death_time / 20, 0, 1)) + if(is_in_water && !is_on_ground && !is_riding && death_time <= 0, sin(age * 0.35) * 0.03, 0)",
+					"l_body.rx": "if(death_time > 0, sin(age * 0.045) * 0.008 + sin(age * 0.025) * 0.018 + easeoutsine(death_time / 20, 0, 0.45), sin(age * 0.045) * 0.008 + sin(age * 0.025) * 0.018 + if(is_in_water && !is_on_ground && !is_riding && death_time <= 0, -0.10 + sin(age * 0.35) * 0.02, 0)) + if(is_in_lava, sin(age * 0.8) * 0.06, is_burning, sin(age * 0.8) * 0.03, 0) * max(0, 1 - easeoutsine(death_time / 20, 0, 1)) - sin(hurt_time / pi) * 0.06 + if(swing_progress < 0.25, easeoutsine(swing_progress / 0.25, 0, -0.025), swing_progress < 0.62, easeoutsine((swing_progress - 0.25) / 0.37, -0.025, 0.06), easeoutsine((swing_progress - 0.62) / 0.38, 0.06, 0))",
+					"l_body.ry": "if(death_time > 0, 0, is_in_water && !is_on_ground && !is_riding, sin(age * 0.35) * 0.020, torad(head_yaw) * 0.06 + sin(age * 0.035) * 0.012)",
+					"l_body.rz": "if(is_in_water && !is_on_ground && !is_riding && death_time <= 0, sin(age * 0.25) * 0.05, 0)",
+					"r_arm.rx": "(1 - (var.riding_phase / 0.3)) * (if(is_in_water && !is_on_ground && !is_riding && death_time <= 0, (1 - (var.lift_phase / 0.3)) * (-0.13 + sin(age * 0.35) * 0.06) + (var.lift_phase / 0.3) * (-1.67 + sin(age * 0.35) * 0.12), torad(-90) * (var.lift_phase / 0.3) - var.aggressive_phase / 0.3 * 0.15 * (var.lift_phase / 0.3) + sin(age * 0.06) * 0.02 * (1 - (var.lift_phase / 0.3)) + sin(age * 0.5) * 0.03 * (var.lift_phase / 0.3)) + if(swing_progress < 0.25, easeoutsine(swing_progress / 0.25, 0, 0.20 - 0.50 * (var.lift_phase / 0.3)), swing_progress < 0.62, easeoutsine((swing_progress - 0.25) / 0.37, 0.20 - 0.50 * (var.lift_phase / 0.3), -0.90 + 1.50 * (var.lift_phase / 0.3)), easeoutsine((swing_progress - 0.62) / 0.38, -0.90 + 1.50 * (var.lift_phase / 0.3), 0)) + sin(age * 0.65) * if(is_in_lava, 0.18, is_burning, 0.10, 0) * max(0, 1 - easeoutsine(death_time / 20, 0, 1)) + easeoutsine(death_time / 20, 0, -0.35 + 0.65 * (var.lift_phase / 0.3))) + (var.riding_phase / 0.3) * (torad(-30) * (1 - var.aggressive_phase / 0.3) + (torad(-90) - var.aggressive_phase / 0.3 * 0.15 + sin(age * 0.5) * 0.03) * (var.aggressive_phase / 0.3) + if(swing_progress < 0.25, easeoutsine(swing_progress / 0.25, 0, 0.20 - 0.50 * (var.lift_phase / 0.3)), swing_progress < 0.62, easeoutsine((swing_progress - 0.25) / 0.37, 0.20 - 0.50 * (var.lift_phase / 0.3), -0.90 + 1.50 * (var.lift_phase / 0.3)), easeoutsine((swing_progress - 0.62) / 0.38, -0.90 + 1.50 * (var.lift_phase / 0.3), 0)))",
+					"l_arm.rx": "(1 - (var.riding_phase / 0.3)) * (if(is_in_water && !is_on_ground && !is_riding && death_time <= 0, (1 - (var.lift_phase / 0.3)) * (-0.13 - sin(age * 0.35) * 0.06) + (var.lift_phase / 0.3) * (-1.67 - sin(age * 0.35) * 0.12), torad(-90) * (var.lift_phase / 0.3) - var.aggressive_phase / 0.3 * 0.15 * (var.lift_phase / 0.3) - sin(age * 0.06) * 0.02 * (1 - (var.lift_phase / 0.3)) - sin(age * 0.5) * 0.03 * (var.lift_phase / 0.3)) + if(swing_progress < 0.25, easeoutsine(swing_progress / 0.25, 0, 0.20 - 0.50 * (var.lift_phase / 0.3)), swing_progress < 0.62, easeoutsine((swing_progress - 0.25) / 0.37, 0.20 - 0.50 * (var.lift_phase / 0.3), -0.90 + 1.50 * (var.lift_phase / 0.3)), easeoutsine((swing_progress - 0.62) / 0.38, -0.90 + 1.50 * (var.lift_phase / 0.3), 0)) - sin(age * 0.65) * if(is_in_lava, 0.18, is_burning, 0.10, 0) * max(0, 1 - easeoutsine(death_time / 20, 0, 1)) + easeoutsine(death_time / 20, 0, -0.35 + 0.65 * (var.lift_phase / 0.3))) + (var.riding_phase / 0.3) * (torad(-30) * (1 - var.aggressive_phase / 0.3) + (torad(-90) - var.aggressive_phase / 0.3 * 0.15 - sin(age * 0.5) * 0.03) * (var.aggressive_phase / 0.3) + if(swing_progress < 0.25, easeoutsine(swing_progress / 0.25, 0, 0.20 - 0.50 * (var.lift_phase / 0.3)), swing_progress < 0.62, easeoutsine((swing_progress - 0.25) / 0.37, 0.20 - 0.50 * (var.lift_phase / 0.3), -0.90 + 1.50 * (var.lift_phase / 0.3)), easeoutsine((swing_progress - 0.62) / 0.38, -0.90 + 1.50 * (var.lift_phase / 0.3), 0)))",
+					"r_arm.ry": "(1 - (var.riding_phase / 0.3)) * (torad(head_yaw) * 0.20 * (var.lift_phase / 0.3) + sin(hurt_time / pi) * 0.10)",
+					"l_arm.ry": "(1 - (var.riding_phase / 0.3)) * (torad(head_yaw) * 0.20 * (var.lift_phase / 0.3) - sin(hurt_time / pi) * 0.10)",
+					"r_arm.rz": "(1 - (var.riding_phase / 0.3)) * (0.035 + sin(age * 0.045) * 0.015 * (1 - limb_speed) + sin(hurt_time / pi) * 0.12 + if(is_in_water && !is_on_ground && !is_riding, 0.08 + sin(age * 0.35) * 0.02, 0)) + (var.riding_phase / 0.3) * torad(-5)",
+					"l_arm.rz": "(1 - (var.riding_phase / 0.3)) * (-0.035 - sin(age * 0.045) * 0.015 * (1 - limb_speed) - sin(hurt_time / pi) * 0.12 - if(is_in_water && !is_on_ground && !is_riding, 0.08 + sin(age * 0.35) * 0.02, 0)) + (var.riding_phase / 0.3) * torad(5)",
+					"r_leg.rx": "(1 - (var.riding_phase / 0.3)) * (-cos(limb_swing * 0.222) * 1.0 * limb_speed + if(death_time > 0, 0, is_in_lava, sin(age * 0.9) * 0.25, is_in_water && !is_on_ground && !is_riding, sin(age * 0.35) * 0.25, 0)) + (var.riding_phase / 0.3) * torad(-90)",
+					"l_leg.rx": "(1 - (var.riding_phase / 0.3)) * (cos(limb_swing * 0.222) * 1.0 * limb_speed - if(death_time > 0, 0, is_in_lava, sin(age * 0.9) * 0.25, is_in_water && !is_on_ground && !is_riding, sin(age * 0.35) * 0.25, 0)) + (var.riding_phase / 0.3) * torad(-90)",
+					"r_leg.ry": "(var.riding_phase / 0.3) * torad(20)",
+					"l_leg.ry": "(var.riding_phase / 0.3) * torad(-20)"
+				}
+			]
+		},
+		{
+			"part": "head",
+			"id": "head",
+			"invertAxis": "xy",
+			"translate": [0, -8.75, 0]
+		},
+		{
+			"part": "hat",
+			"id": "hat",
+			"invertAxis": "xy",
+			"translate": [0, 0, 0]
+		},
+		{
+			"part": "left_arm",
+			"id": "left_arm",
+			"invertAxis": "xy",
+			"translate": [3, -8.5, 0]
+		},
+		{
+			"part": "right_arm",
+			"id": "right_arm",
+			"invertAxis": "xy",
+			"translate": [-3, -8.5, 0]
+		},
+		{
+			"part": "left_leg",
+			"id": "left_leg",
+			"invertAxis": "xy",
+			"translate": [1, -4, 0]
+		},
+		{
+			"part": "right_leg",
+			"id": "right_leg",
+			"invertAxis": "xy",
+			"translate": [-1, -4, 0]
+		}
+	]
+}
