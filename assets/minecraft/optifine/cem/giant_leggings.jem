@@ -36,9 +36,11 @@
 			],
 			"animations": [
 				{
+					"var.swim_phase": "if(is_paused, var.swim_phase, is_in_water && !is_on_ground && !is_riding, min(0.25, var.swim_phase + frame_time), max(0, var.swim_phase - frame_time))",
+					"var.lava_phase": "if(is_paused, var.lava_phase, is_in_lava, min(0.2, var.lava_phase + frame_time), max(0, var.lava_phase - frame_time))",
 					"var.riding_phase": "if(is_paused, var.riding_phase, is_riding, min(0.3, var.riding_phase + frame_time), max(0, var.riding_phase - frame_time))",
-					"r_leg.rx": "(1 - (var.riding_phase / 0.3)) * (-cos(limb_swing * 0.6662) * 1.0 * limb_speed + if(death_time > 0, 0, is_in_lava, sin(age * 0.9) * 0.20, is_in_water && !is_on_ground && !is_riding, sin(age * 0.35) * 0.25, 0)) + (var.riding_phase / 0.3) * torad(-90)",
-					"l_leg.rx": "(1 - (var.riding_phase / 0.3)) * (cos(limb_swing * 0.6662) * 1.0 * limb_speed - if(death_time > 0, 0, is_in_lava, sin(age * 0.9) * 0.20, is_in_water && !is_on_ground && !is_riding, sin(age * 0.35) * 0.25, 0)) + (var.riding_phase / 0.3) * torad(-90)",
+					"r_leg.rx": "(1 - (var.riding_phase / 0.3)) * (-cos(limb_swing * 0.6662) * 1.0 * limb_speed + if(death_time > 0, 0, (1 - var.lava_phase / 0.2) * ((var.swim_phase / 0.25) * (sin(age * 0.35) * 0.25)) + (var.lava_phase / 0.2) * (sin(age * 0.9) * 0.20))) + (var.riding_phase / 0.3) * torad(-90)",
+					"l_leg.rx": "(1 - (var.riding_phase / 0.3)) * (cos(limb_swing * 0.6662) * 1.0 * limb_speed - (if(death_time > 0, 0, (1 - var.lava_phase / 0.2) * ((var.swim_phase / 0.25) * (sin(age * 0.35) * 0.25)) + (var.lava_phase / 0.2) * (sin(age * 0.9) * 0.20)))) + (var.riding_phase / 0.3) * torad(-90)",
 					"r_leg.ry": "(var.riding_phase / 0.3) * torad(10)",
 					"l_leg.ry": "(var.riding_phase / 0.3) * torad(-10)"
 				}
