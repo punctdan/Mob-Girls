@@ -13,7 +13,7 @@ This resource pack <span><strong><u>requires</u></strong></span> a mod loader (F
 
 **Supported Mobs**
 
-*   Creeper, Enderman, Giant, Skeleton, Slime, Spider, Zombie
+*   Creeper, Enderman, Giant, Skeleton, Slime, Snow Golem, Spider, Zombie
 
 ![Featured Mobs](https://cdn.modrinth.com/data/ruXmQqaq/images/18f8e9945151f364452531fca665b307e7732c24.png)
 
