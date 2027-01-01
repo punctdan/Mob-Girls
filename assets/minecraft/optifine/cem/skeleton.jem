@@ -36,9 +36,9 @@
 						{
 							"id": "hem",
 							"invertAxis": "xy",
-							"translate": [20, 0, 0],
+							"translate": [0, 0, 0],
 							"boxes": [
-								{"coordinates": [-23.5, -2.1, -2.5, 7, 2, 5], "textureOffset": [24, 55], "sizeAdd": 0.05}
+								{"coordinates": [-3.5, -2.1, -2.5, 7, 2, 5], "textureOffset": [24, 55], "sizeAdd": 0.05}
 							]
 						},
 						{
