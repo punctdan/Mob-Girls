@@ -1,0 +1,200 @@
+{
+	"credit": "Made with love by punctdan",
+	"textureSize": [64, 128],
+	"texture": "textures/entity/snow_golem/snow_golem.png",
+	"models": [
+		{
+			"part": "body",
+			"id": "body",
+			"invertAxis": "xy",
+			"translate": [0, -11, 0],
+			"submodels": [
+				{
+					"id": "l_body",
+					"invertAxis": "xy",
+					"translate": [0, 7, 0],
+					"boxes": [
+						{"coordinates": [-4, 0, -4, 8, 6, 8], "textureOffset": [0, 40]},
+						{"coordinates": [-6, -7, -6, 12, 7, 12], "textureOffset": [0, 73]}
+					],
+					"submodels": [
+						{
+							"id": "m_body",
+							"invertAxis": "xy",
+							"translate": [0, 6, 0],
+							"boxes": [
+								{"coordinates": [-3, 0, -2, 6, 2, 4], "textureOffset": [16, 28]}
+							],
+							"submodels": [
+								{
+									"id": "lead",
+									"invertAxis": "xy",
+									"translate": [0, 0, 0],
+									"boxes": [
+										{"coordinates": [-3, 0, -2, 6, 1, 4], "textureOffset": [44, 59], "sizeAdd": 0.02}
+									]
+								},
+								{
+									"id": "u_body",
+									"invertAxis": "xy",
+									"translate": [0, 2, 0],
+									"boxes": [
+										{"coordinates": [-4, 0, -2.5, 8, 5, 5], "textureOffset": [0, 16]}
+									],
+									"submodels": [
+										{
+											"id": "ball",
+											"invertAxis": "xy",
+											"translate": [0, 0, 0],
+											"boxes": [
+												{"coordinates": [-2, 0, -8, 4, 4, 4], "textureOffset": [44, 48]}
+											]
+										},
+										{
+											"id": "r_arm",
+											"invertAxis": "xy",
+											"translate": [4, 4, 0],
+											"boxes": [
+												{"coordinates": [0, -9, -1, 2, 10, 2], "textureOffset": [0, 26]}
+											]
+										},
+										{
+											"id": "l_arm",
+											"invertAxis": "xy",
+											"translate": [-4, 4, 0],
+											"boxes": [
+												{"coordinates": [-2, -9, -1, 2, 10, 2], "textureOffset": [8, 26]}
+											]
+										},
+										{
+											"id": "a_head",
+											"invertAxis": "xy",
+											"translate": [0, 5, 0],
+											"boxes": [
+												{"coordinates": [-4, 1, -4, 8, 8, 8], "textureOffset": [32, 0], "sizeAdd": 0.45},
+												{"coordinates": [-1, -1, -1, 2, 2, 2], "textureOffset": [0, 0]},
+												{"coordinates": [-2, -1.5, -1.5, 4, 3, 3], "textureOffset": [24, 0]},
+												{"coordinates": [-4, -7.9, -4, 8, 8, 8], "textureOffset": [0, 57], "sizeAdd": 0.45}
+											],
+											"submodels": [
+												{
+													"id": "hat",
+													"invertAxis": "xy",
+													"translate": [0, 0, 0],
+													"boxes": [
+														{"coordinates": [-5, 7, -5, 10, 4, 10], "textureOffset": [0, 96]},
+														{"coordinates": [-4, 11, -4, 8, 2, 8], "textureOffset": [0, 110]}
+													]
+												},
+												{
+													"id": "mouth",
+													"invertAxis": "xy",
+													"translate": [0, 0, 0],
+													"boxes": [
+														{"coordinates": [-1, 1, -4, 2, 2, 2], "textureOffset": [0, 4], "sizeAdd": 0.02}
+													]
+												},
+												{
+													"id": "eye_o",
+													"invertAxis": "xy",
+													"translate": [0, 0, 0],
+													"boxes": [
+														{"coordinates": [-4, 1, -4, 8, 8, 8], "textureOffset": [0, 0]}
+													]
+												},
+												{
+													"id": "eye_h",
+													"invertAxis": "xy",
+													"translate": [0, 0, 0],
+													"boxes": [
+														{"coordinates": [-4, 1, -4, 8, 8, 8], "textureOffset": [32, 16]}
+													]
+												},
+												{
+													"id": "eye_c",
+													"invertAxis": "xy",
+													"translate": [0, 0, 0],
+													"boxes": [
+														{"coordinates": [-4, 1, -4, 8, 8, 8], "textureOffset": [32, 32]}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			],
+			"animations": [
+				{
+					"var.swim_phase": "if(is_paused, var.swim_phase, is_wet, min(0.25, var.swim_phase + frame_time), max(0, var.swim_phase - frame_time))",
+					"var.lava_phase": "if(is_paused, var.lava_phase, is_in_lava, min(0.2, var.lava_phase + frame_time), max(0, var.lava_phase - frame_time))",
+					"var.ball_wait": "if(is_paused, var.ball_wait, var.ball_wait > frame_time, var.ball_wait - frame_time, var.ball_wait < 0 - frame_time, var.ball_wait + frame_time, (if(var.ball_wait > 0, 0 - 1, 1)) * (24 + random() * 36))",
+					"var.ball_phase": "if(is_paused, var.ball_phase, is_alive && var.ball_wait > 0, min(0.3, var.ball_phase + frame_time), max(0, var.ball_phase - frame_time))",
+					"var.blink_wait": "if(is_paused, var.blink_wait, var.blink_wait <= 0, 3 + random() * 4, max(0, var.blink_wait - frame_time))",
+					"var.blink_phase": "if(is_paused, var.blink_phase, var.blink_wait <= frame_time, 0.0001, var.blink_phase > 0 && var.blink_phase < 0.3, min(0.3, var.blink_phase + frame_time), 0)",
+					"var.hurt_phase": "if(is_paused, var.hurt_phase, hurt_time > 0, min(0.3, var.hurt_phase + frame_time), 0)",
+					"eye_o.visible": "death_time < 0.0001 && ((hurt_time > 0 && var.hurt_phase >= 0.3) || (hurt_time <= 0 && (var.blink_phase == 0 || var.blink_phase >= 0.2)))",
+					"eye_h.visible": "(death_time >= 0.0001 && death_time < 1) || (death_time <= 0 && hurt_time > 0 && (var.hurt_phase < 0.075 || (var.hurt_phase >= 0.225 && var.hurt_phase < 0.3))) || (death_time <= 0 && hurt_time <= 0 && ((var.blink_phase > 0 && var.blink_phase < 0.05) || (var.blink_phase >= 0.15 && var.blink_phase < 0.2)))",
+					"eye_c.visible": "death_time >= 1 || (death_time <= 0 && ((hurt_time > 0 && var.hurt_phase >= 0.075 && var.hurt_phase < 0.225) || (hurt_time <= 0 && var.blink_phase >= 0.05 && var.blink_phase < 0.15)))",
+					"mouth.visible": "hurt_time > 0 || death_time > 0 || is_burning || var.swim_phase > 0.05 || var.lava_phase > 0.05",
+					"hat.visible": "nbt(Pumpkin,raw:1b)",
+					"ball.visible": "var.ball_phase >= 0.3 && is_alive && death_time <= 0 && max(var.swim_phase / 0.25, var.lava_phase / 0.2) <= 0",
+					"lead.visible": "nbt(leash,exists:true)",
+					"render.leash_offset_x": "0",
+					"render.leash_offset_y": "-0.45",
+					"render.leash_offset_z": "-0.2",
+					"a_head.rx": "torad(head_pitch) * 0.65 + sin(age * 0.04) * 0.025 - sin(age * 0.025) * 0.008 - sin(hurt_time / pi) * 0.10 + easeoutsine(death_time / 20, 0, 0.30) + (1 - var.lava_phase / 0.2) * (if(is_burning, 0.04, 0)) + (var.lava_phase / 0.2) * (0.12)",
+					"a_head.ry": "torad(head_yaw) * 0.60 + sin(age * 0.018) * 0.025 + sin(age * 0.85) * ((1 - var.lava_phase / 0.2) * (if(is_burning, 0.035, 0)) + (var.lava_phase / 0.2) * (0.07)) * max(0, 1 - easeoutsine(death_time / 20, 0, 1)) + max(var.swim_phase / 0.25, var.lava_phase / 0.2) * max(0, 1 - easeoutsine(death_time / 20, 0, 1)) * (sin(age * 0.45) * torad(15))",
+					"head.sx": "0.0",
+					"head.sy": "0.0",
+					"head.sz": "0.0",
+					"l_body.ry": "cos(limb_swing * 0.6662) * 0.05 * min(1, limb_speed * 1.5) * (1 - max(var.swim_phase / 0.25, var.lava_phase / 0.2))",
+					"l_body.rz": "sin(limb_swing * 0.6662) * 0.08 * min(1, limb_speed * 1.5) * (1 - max(var.swim_phase / 0.25, var.lava_phase / 0.2)) + max(var.swim_phase / 0.25, var.lava_phase / 0.2) * max(0, 1 - easeoutsine(death_time / 20, 0, 1)) * (sin(age * 0.9) * 0.05)",
+					"l_body.sx": "1 + sin(age * 0.035) * 0.006 - abs(sin(limb_swing * 0.6662)) * 0.012 * min(1, limb_speed * 1.5) * (1 - max(var.swim_phase / 0.25, var.lava_phase / 0.2)) + max(var.swim_phase / 0.25, var.lava_phase / 0.2) * max(0, 1 - easeoutsine(death_time / 20, 0, 1)) * (abs(sin(age * 0.9)) * 0.015) + easeoutsine(death_time / 20, 0, 0.10)",
+					"l_body.sy": "1 - sin(age * 0.035) * 0.010 + abs(sin(limb_swing * 0.6662)) * 0.025 * min(1, limb_speed * 1.5) * (1 - max(var.swim_phase / 0.25, var.lava_phase / 0.2)) - max(var.swim_phase / 0.25, var.lava_phase / 0.2) * max(0, 1 - easeoutsine(death_time / 20, 0, 1)) * (abs(sin(age * 0.9)) * 0.025) - easeoutsine(death_time / 20, 0, 0.15)",
+					"l_body.sz": "1 + sin(age * 0.035) * 0.006 - abs(sin(limb_swing * 0.6662)) * 0.012 * min(1, limb_speed * 1.5) * (1 - max(var.swim_phase / 0.25, var.lava_phase / 0.2)) + max(var.swim_phase / 0.25, var.lava_phase / 0.2) * max(0, 1 - easeoutsine(death_time / 20, 0, 1)) * (abs(sin(age * 0.9)) * 0.015) + easeoutsine(death_time / 20, 0, 0.10)",
+					"m_body.rx": "torad(head_pitch) * 0.10 + sin(age * 0.035) * 0.008 - sin(hurt_time / pi) * 0.018 + easeoutsine(death_time / 20, 0, 0.12)",
+					"m_body.ry": "if(death_time > 0, 0, torad(head_yaw) * 0.075 + sin(age * 0.035) * 0.008) + max(var.swim_phase / 0.25, var.lava_phase / 0.2) * max(0, 1 - easeoutsine(death_time / 20, 0, 1)) * (sin(age * 0.45) * torad(2.25))",
+					"u_body.rx": "torad(head_pitch) * 0.15 + sin(age * 0.045) * 0.008 + sin(age * 0.025) * 0.018 - sin(hurt_time / pi) * 0.06 + easeoutsine(death_time / 20, 0, 0.45) + ((1 - var.lava_phase / 0.2) * (if(is_burning, sin(age * 0.8) * 0.035, 0)) + (var.lava_phase / 0.2) * (sin(age * 0.8) * 0.07)) * max(0, 1 - easeoutsine(death_time / 20, 0, 1)) + max(var.swim_phase / 0.25, var.lava_phase / 0.2) * max(0, 1 - easeoutsine(death_time / 20, 0, 1)) * (-0.08 + sin(age * 0.9) * 0.02)",
+					"u_body.ry": "torad(head_yaw) * 0.1125 + sin(age * 0.035) * 0.015 + max(var.swim_phase / 0.25, var.lava_phase / 0.2) * max(0, 1 - easeoutsine(death_time / 20, 0, 1)) * (sin(age * 0.45) * torad(3))",
+					"u_body.rz": "if(death_time <= 0, max(var.swim_phase / 0.25, var.lava_phase / 0.2) * (sin(age * 0.25) * 0.05), 0)",
+					"ball.rx": "torad(head_pitch) * 0.25 + sin(age * 0.10) * 0.04",
+					"ball.ry": "torad(head_yaw) * 0.10 + cos(age * 0.10) * 0.015",
+					"r_arm.rx": "(1 - max(var.swim_phase / 0.25, var.lava_phase / 0.2) * max(0, 1 - easeoutsine(death_time / 20, 0, 1))) * (-sin(age * 0.08) * 0.03 - cos(limb_swing * 0.6662) * 0.8 * min(1, limb_speed * 1.5) * (1 - var.ball_phase / 0.3) + var.ball_phase / 0.3 * torad(-58) + torad(head_pitch) * 0.25 + sin(age * 0.65) * ((1 - var.lava_phase / 0.2) * (if(is_burning, 0.10, 0)) + (var.lava_phase / 0.2) * (0.18)) * max(0, 1 - easeoutsine(death_time / 20, 0, 1)) + easeoutsine(death_time / 20, 0, -0.35)) + max(var.swim_phase / 0.25, var.lava_phase / 0.2) * max(0, 1 - easeoutsine(death_time / 20, 0, 1)) * (torad(-180) - sin(age * 0.9) * 0.40)",
+					"l_arm.rx": "(1 - max(var.swim_phase / 0.25, var.lava_phase / 0.2) * max(0, 1 - easeoutsine(death_time / 20, 0, 1))) * (sin(age * 0.08) * 0.03 + cos(limb_swing * 0.6662) * 0.8 * min(1, limb_speed * 1.5) * (1 - var.ball_phase / 0.3) + var.ball_phase / 0.3 * torad(-58) + torad(head_pitch) * 0.25 - sin(age * 0.65) * ((1 - var.lava_phase / 0.2) * (if(is_burning, 0.10, 0)) + (var.lava_phase / 0.2) * (0.18)) * max(0, 1 - easeoutsine(death_time / 20, 0, 1)) + easeoutsine(death_time / 20, 0, -0.35)) + max(var.swim_phase / 0.25, var.lava_phase / 0.2) * max(0, 1 - easeoutsine(death_time / 20, 0, 1)) * (torad(-180) + sin(age * 0.9) * 0.40)",
+					"r_arm.ry": "(1 - max(var.swim_phase / 0.25, var.lava_phase / 0.2) * max(0, 1 - easeoutsine(death_time / 20, 0, 1))) * (var.ball_phase / 0.3 * torad(-25) + torad(head_yaw) * 0.10 + sin(hurt_time / pi) * 0.10)",
+					"l_arm.ry": "(1 - max(var.swim_phase / 0.25, var.lava_phase / 0.2) * max(0, 1 - easeoutsine(death_time / 20, 0, 1))) * (var.ball_phase / 0.3 * torad(25) + torad(head_yaw) * 0.10 - sin(hurt_time / pi) * 0.10)",
+					"r_arm.rz": "(1 - max(var.swim_phase / 0.25, var.lava_phase / 0.2) * max(0, 1 - easeoutsine(death_time / 20, 0, 1))) * (torad(3) + sin(age * 0.10) * 0.05 + sin(hurt_time / pi) * 0.12) + max(var.swim_phase / 0.25, var.lava_phase / 0.2) * max(0, 1 - easeoutsine(death_time / 20, 0, 1)) * torad(-20)",
+					"l_arm.rz": "(1 - max(var.swim_phase / 0.25, var.lava_phase / 0.2) * max(0, 1 - easeoutsine(death_time / 20, 0, 1))) * (torad(-3) - sin(age * 0.10) * 0.05 - sin(hurt_time / pi) * 0.12) + max(var.swim_phase / 0.25, var.lava_phase / 0.2) * max(0, 1 - easeoutsine(death_time / 20, 0, 1)) * torad(20)"
+				}
+			]
+		},
+		{
+			"part": "head",
+			"id": "head",
+			"invertAxis": "xy",
+			"translate": [0, -20, 0]
+		},
+		{
+			"part": "left_hand",
+			"id": "left_hand",
+			"invertAxis": "xy",
+			"translate": [4.5, -18.75, 0]
+		},
+		{
+			"part": "right_hand",
+			"id": "right_hand",
+			"invertAxis": "xy",
+			"translate": [-14.5, -18.75, 0]
+		},
+		{
+			"part": "body_bottom",
+			"id": "body_bottom",
+			"invertAxis": "xy",
+			"translate": [0, 0, 0]
+		}
+	]
+}
