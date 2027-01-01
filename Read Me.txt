@@ -50,9 +50,6 @@ CREDITS
 - Cute Mob Models Java Resource Pack:
 https://modrinth.com/resourcepack/cute-mob-models-resource-pack
 
-- Cute Mob Models Bedrock Add-On:
-https://mcpedl.com/cute-mob-model-addon-2/
-
 * Many of the mob textures are based on the designs from AT2.
 
 - AT2 on Twitter:
