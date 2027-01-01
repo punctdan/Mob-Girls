@@ -15,7 +15,7 @@ This resource pack <span><strong><u>requires</u></strong></span> a mod loader (F
 
 *   Creeper, Enderman, Giant, Skeleton, Slime, Snow Golem, Spider, Zombie
 
-![Featured Mobs](https://cdn.modrinth.com/data/ruXmQqaq/images/18f8e9945151f364452531fca665b307e7732c24.png)
+![Featured Mobs](https://cdn.modrinth.com/data/ruXmQqaq/images/b895802877eb7904d2d95ccde490d5295d5952e1.png)
 
 **Supported Animations**
 
